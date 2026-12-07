@@ -8,7 +8,7 @@ import '../../theme/app_color.dart';
 import '../../theme/app_text_stlye.dart';
 import '../../utils/responsive_helper.dart';
 import 'controller/buy_token_controller.dart';
-import 'package:digilib/utils/rent_price.dart';
+import '../../utils/rent_price.dart';
 
 class BuyTokenPage extends StatelessWidget {
   const BuyTokenPage({super.key});
@@ -167,6 +167,16 @@ class BuyTokenPage extends StatelessWidget {
                   ],
                 ),
               )),
+          VGap.xs,
+          Obx(() => Text(
+                "Minimal Rp 1.000 (QRIS) atau Rp 10.000 (Virtual Account), "
+                "maksimal Rp 10.000.000",
+                style: AppTextStyle.ts10Reg.copyWith(
+                  color: c.customAmount.value > 0 && !c.customAmountValid
+                      ? AppColor.red
+                      : AppColor.grey,
+                ),
+              )),
           VGap.r,
           Obx(() => SizedBox(
                 width: double.infinity,
@@ -181,10 +191,11 @@ class BuyTokenPage extends StatelessWidget {
                       borderRadius: BorderRadius.all(Radius.circular(Sizes.s)),
                     ),
                   ),
-                  onPressed: c.customAmount.value < 1
+                  onPressed: !c.customAmountValid
                       ? null
                       : () => _showMethodSheet(
                             primary: primary,
+                            vaAllowed: c.customVaAllowed,
                             onSelect: (m, b) =>
                                 c.submitCustomTopup(c.customAmount.value, m, b),
                           ),
@@ -200,6 +211,7 @@ class BuyTokenPage extends StatelessWidget {
   void _showMethodSheet({
     required Color primary,
     required void Function(String metode, String? bank) onSelect,
+    bool vaAllowed = true,
   }) {
     const banks = ["BCA", "BNI", "BRI", "MANDIRI", "PERMATA"];
     Get.bottomSheet(
@@ -248,10 +260,13 @@ class BuyTokenPage extends StatelessWidget {
               children: banks
                   .map((b) => InkWell(
                         borderRadius: const BorderRadius.all(Radius.circular(Sizes.s)),
-                        onTap: () {
-                          Get.back();
-                          onSelect("VA", b);
-                        },
+                        // Nominal bebas di bawah Rp 10.000 hanya bisa lewat QRIS.
+                        onTap: !vaAllowed
+                            ? null
+                            : () {
+                                Get.back();
+                                onSelect("VA", b);
+                              },
                         child: Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: Sizes.r, vertical: Sizes.s),
@@ -260,7 +275,11 @@ class BuyTokenPage extends StatelessWidget {
                             border: Border.fromBorderSide(
                                 BorderSide(color: AppColor.lightGrey)),
                           ),
-                          child: Text(b, style: AppTextStyle.ts12Bold),
+                          child: Text(
+                            b,
+                            style: AppTextStyle.ts12Bold.copyWith(
+                                color: vaAllowed ? null : AppColor.lightGrey),
+                          ),
                         ),
                       ))
                   .toList(),

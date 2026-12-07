@@ -11,6 +11,7 @@ import '../../../routes/app_routes.dart';
 import '../../../shared/widget/app_button.dart';
 import '../../../shared/widget/show_snackbar.dart';
 import '../../../theme/app_color.dart';
+import '../../../utils/rent_price.dart';
 import '../../profile/controller/profile_controller.dart';
 
 class BuyTokenController extends GetxController {
@@ -27,10 +28,16 @@ class BuyTokenController extends GetxController {
   static const int rupiahPerToken = 100;
   final RxInt customAmount = 0.obs;
   num get customTokens => customAmount.value / rupiahPerToken;
-  String get customTokensLabel {
-    final t = customAmount.value / rupiahPerToken;
-    return t % 1 == 0 ? t.toStringAsFixed(0) : t.toStringAsFixed(2);
-  }
+  String get customTokensLabel => formatTokens(customAmount.value / rupiahPerToken);
+
+  /// Batas topup nominal bebas, sama dengan server (CUSTOM_TOPUP_MIN_RUPIAH /
+  /// CUSTOM_TOPUP_MAX_RUPIAH). Virtual Account Xendit menolak di bawah Rp 10.000.
+  static const int minCustomQris = 1000;
+  static const int minCustomVa = 10000;
+  static const int maxCustom = 10000000;
+  bool get customAmountValid =>
+      customAmount.value >= minCustomQris && customAmount.value <= maxCustom;
+  bool get customVaAllowed => customAmount.value >= minCustomVa;
 
   @override
   void onInit() {

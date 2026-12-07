@@ -3,24 +3,34 @@ import Flutter
 
 @main
 @objc class AppDelegate: FlutterAppDelegate {
+  // Aplikasi yang dibangun dengan SDK iOS 27 (Xcode 27) wajib memakai siklus
+  // hidup UIScene; tanpa itu iOS 27 menolak meluncurkannya dan aplikasi mati di
+  // layar pembuka (kejadian Angkasa Kata 1.4.8, 3 Nov 2026). Di UIScene jendela
+  // baru ada saat SceneDelegate tersambung, sesudah didFinishLaunching. Dulu
+  // controller diambil dari window?.rootViewController (Main.storyboard) — kini
+  // nil. Mesin Flutter dinyalakan di sini supaya plugin dan channel
+  // "com.orbit.digilib" terdaftar sebelum layar pertama; SceneDelegate memasang
+  // mesin yang sama ke jendelanya dan memanggil makeSecure() seperti dulu.
+  lazy var flutterEngine = FlutterEngine(name: "digilib")
+
   override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-    let controller: FlutterViewController = window?.rootViewController as! FlutterViewController
-    let channel = FlutterMethodChannel(name: "com.orbit.digilib", binaryMessenger: controller.binaryMessenger)
+    flutterEngine.run()
+    let channel = FlutterMethodChannel(name: "com.orbit.digilib", binaryMessenger: flutterEngine.binaryMessenger)
     startListening(for: channel)
     channel.setMethodCallHandler({
         (call: FlutterMethodCall, result: @escaping FlutterResult) -> Void in
         switch call.method {
           case "removeSecure":
-            self.window.removeSecure()
+            self.window?.removeSecure()
+            result(nil)
           default:
               result(nil)
         }
     })
-    self.window.makeSecure()
-    GeneratedPluginRegistrant.register(with: self)
+    GeneratedPluginRegistrant.register(with: flutterEngine)
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   } 
 

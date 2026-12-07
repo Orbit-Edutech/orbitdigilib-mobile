@@ -58,20 +58,30 @@ import Flutter
 
 //And this extension
 extension UIWindow {
-    func makeSecure() {
+    /// Mengembalikan false (tanpa mengubah apa pun) bila layer jendela belum
+    /// tertempel ke scene; kalau dipaksa, layer jendela masuk ke layer anaknya
+    /// sendiri dan UIKit berputar tanpa henti.
+    @discardableResult
+    func makeSecure() -> Bool {
+        guard let superlayer = self.layer.superlayer, viewWithTag(4450) == nil else { return false }
         let field = UITextField()
         field.isSecureTextEntry = true
         field.tag = 4450 // Tambahkan tag untuk identifikasi nanti
+        // Berasal dari (0,0) seukuran jendela, tanpa constraint ke tengah: layer
+        // jendela dipindah ke dalam layer field, jadi titik asal field = titik
+        // asal tampilan. Dulu dipasang sebelum tata letak (field masih di 0,0);
+        // di UIScene dipasang sesudahnya, dan field di tengah menggeser seluruh
+        // tampilan setengah layar ke kanan bawah.
+        field.frame = self.bounds
+        field.isUserInteractionEnabled = false
         self.addSubview(field)
-        field.translatesAutoresizingMaskIntoConstraints = false
-        field.centerYAnchor.constraint(equalTo: self.centerYAnchor).isActive = true
-        field.centerXAnchor.constraint(equalTo: self.centerXAnchor).isActive = true
-        self.layer.superlayer?.addSublayer(field.layer)
+        superlayer.addSublayer(field.layer)
         if #available(iOS 17.0, *) {
           field.layer.sublayers?.last?.addSublayer(self.layer)
         } else {
           field.layer.sublayers?.first?.addSublayer(self.layer)
         }
+        return true
     }
     
     func removeSecure() {

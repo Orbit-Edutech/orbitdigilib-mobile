@@ -10,6 +10,7 @@ import UIKit
 // Pola yang sama sudah tayang di Angkasa Kata sejak 1.4.9.
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
   var window: UIWindow?
+  private var secureApplied = false
 
   func scene(
     _ scene: UIScene,
@@ -30,9 +31,16 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     // FlutterAppDelegate dan channel removeSecure membaca AppDelegate.window.
     appDelegate.window = window
     window.makeKeyAndVisible()
+  }
+
+  func sceneDidBecomeActive(_ scene: UIScene) {
     // Perlindungan tangkapan & rekaman layar seperti sebelumnya (dulu dipasang
-    // di didFinishLaunching); dilepas read_controller lewat "removeSecure".
-    window.makeSecure()
+    // sekali di didFinishLaunching; dilepas read_controller lewat "removeSecure").
+    // JANGAN dipindah ke willConnectTo: di sana layer jendela belum punya
+    // superlayer, trik makeSecure membentuk siklus layer, dan aplikasi mati
+    // (stack overflow di _recursiveEagerlyUpdateSafeAreaInsets, iOS 27, 8 Des 2026).
+    guard !secureApplied, let window = window else { return }
+    secureApplied = window.makeSecure()
   }
 
   func sceneDidDisconnect(_ scene: UIScene) {
@@ -44,5 +52,6 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
       appDelegate.window = nil
     }
     window = nil
+    secureApplied = false
   }
 }

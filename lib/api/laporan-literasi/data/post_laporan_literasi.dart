@@ -13,7 +13,9 @@ Future<APIResponse<dynamic>> postLaporanLiterasi({
       {
         "halaman": halaman,
         "durasi": durasi,
-        "waktuMembaca": waktuMembaca.toIso8601String(),
+        // Kirim dalam UTC (berakhiran Z). Jam lokal tanpa zona dibaca server
+        // sebagai WIB, sehingga sesi baca di WITA/WIT bergeser 1–2 jam di laporan.
+        "waktuMembaca": waktuMembaca.toUtc().toIso8601String(),
       }
     ]
   };

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '../../../utils/rent_price.dart';
 
 class WishlistAll {
   final List<Wishlist>? listWishlist;
@@ -364,18 +365,24 @@ class Penerbit {
       };
 }
 
-class Promo {
+class Promo implements PromoTerms {
   final String? id;
   final DateTime? createdAt;
   final DateTime? updatedAt;
+  @override
+  final DateTime? mulaiPromo;
+  @override
   final DateTime? batasPromo;
+  @override
   final String? tipe;
+  @override
   final int? jumlah;
 
   Promo({
     this.id,
     this.createdAt,
     this.updatedAt,
+    this.mulaiPromo,
     this.batasPromo,
     this.tipe,
     this.jumlah,
@@ -385,6 +392,7 @@ class Promo {
     String? id,
     DateTime? createdAt,
     DateTime? updatedAt,
+    DateTime? mulaiPromo,
     DateTime? batasPromo,
     String? tipe,
     int? jumlah,
@@ -393,6 +401,7 @@ class Promo {
         id: id ?? this.id,
         createdAt: createdAt ?? this.createdAt,
         updatedAt: updatedAt ?? this.updatedAt,
+        mulaiPromo: mulaiPromo ?? this.mulaiPromo,
         batasPromo: batasPromo ?? this.batasPromo,
         tipe: tipe ?? this.tipe,
         jumlah: jumlah ?? this.jumlah,
@@ -406,6 +415,7 @@ class Promo {
         id: json["id"],
         createdAt: json["createdAt"] == null ? null : DateTime.parse(json["createdAt"]),
         updatedAt: json["updatedAt"] == null ? null : DateTime.parse(json["updatedAt"]),
+        mulaiPromo: json["mulaiPromo"] == null ? null : DateTime.parse(json["mulaiPromo"]),
         batasPromo: json["batasPromo"] == null ? null : DateTime.parse(json["batasPromo"]),
         tipe: json["tipe"],
         jumlah: json["jumlah"],
@@ -415,6 +425,7 @@ class Promo {
         "id": id,
         "createdAt": createdAt?.toIso8601String(),
         "updatedAt": updatedAt?.toIso8601String(),
+        "mulaiPromo": mulaiPromo?.toIso8601String(),
         "batasPromo": batasPromo?.toIso8601String(),
         "tipe": tipe,
         "jumlah": jumlah,

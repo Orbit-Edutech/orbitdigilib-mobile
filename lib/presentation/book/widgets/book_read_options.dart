@@ -16,6 +16,7 @@ import '../../../utils/compute_luminance.dart';
 import '../../profile/controller/profile_controller.dart';
 import '../controller/book_controller.dart';
 import 'book_option_card.dart';
+import '../../../utils/rent_price.dart';
 
 class BookReadOptions extends StatelessWidget {
   const BookReadOptions({super.key, required this.payload});
@@ -104,7 +105,7 @@ class BookReadOptions extends StatelessWidget {
                       ),
                     ),
                     child: Text(
-                      "Sisa Token Anda ${profileController.profile.value?.token ?? 0}",
+                      "Sisa Token Anda ${formatTokenBalance(profileController.profile.value?.token)}",
                       style: AppTextStyle.ts10Bold,
                     ),
                   ),
@@ -119,7 +120,7 @@ class BookReadOptions extends StatelessWidget {
                 VGap.s,
                 OptionsCard(
                   title: "Sewa",
-                  subtitle: "(${(payload?.buku?.hargaSewa ?? 0) ~/ 100} Token)",
+                  subtitle: "(${formatTokens(rentPriceInTokens(payload?.buku?.hargaSewa, payload?.buku?.promo))} Token)",
                 ),
                 // VGap.s,
                 // OptionsCard(

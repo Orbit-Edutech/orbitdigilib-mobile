@@ -12,6 +12,7 @@ import '../../theme/app_text_stlye.dart';
 import '../../utils/responsive_helper.dart';
 import '../../routes/app_routes.dart';
 import 'controller/token_controller.dart';
+import '../../utils/rent_price.dart';
 
 class TokenPage extends StatelessWidget {
   const TokenPage({super.key});
@@ -44,7 +45,7 @@ class TokenPage extends StatelessWidget {
                   return Text.rich(
                     TextSpan(text: "Token DIGILIB Anda ", children: [
                       TextSpan(
-                        text: token?.split(".")[0],
+                        text: formatTokenBalance(token),
                         style: TextStyle(
                             color: theme.primaryColor,
                             fontWeight: FontWeight.bold),

@@ -19,6 +19,7 @@ import '../../theme/app_text_stlye.dart';
 import '../../utils/compute_luminance.dart';
 import '../../utils/responsive_helper.dart';
 import 'controller/books_controller.dart';
+import '../../utils/rent_price.dart';
 
 class BooksPage extends StatelessWidget {
   const BooksPage({super.key});
@@ -152,8 +153,8 @@ class BooksPage extends StatelessWidget {
                         penulis: book?.penulis ?? "-",
                         idSampul: book?.assetSampulId,
                         copy: "${payload.jumlahSiapPinjam ?? '-'}",
-                        harga: ((payload.buku?.hargaSewa ?? 0) ~/ 100).toString(),
-                        isPromo: payload.buku?.promo != null,
+                        harga: formatTokens(rentPriceInTokens(payload.buku?.hargaSewa, payload.buku?.promo)),
+                        isPromo: isPromoActive(payload.buku?.promo),
                         onTap: () => Get.toNamed(AppRoutes.book, arguments: payload),
                       );
                     },

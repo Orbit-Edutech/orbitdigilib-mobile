@@ -8,6 +8,7 @@ import '../../theme/app_color.dart';
 import '../../theme/app_text_stlye.dart';
 import '../../utils/responsive_helper.dart';
 import 'controller/buy_token_controller.dart';
+import 'package:digilib/utils/rent_price.dart';
 
 class BuyTokenPage extends StatelessWidget {
   const BuyTokenPage({super.key});
@@ -47,7 +48,7 @@ class BuyTokenPage extends StatelessWidget {
                 VGap.xs,
                 Obx(() {
                   final token =
-                      c.profileController.profile.value?.token?.split(".").first ?? "0";
+                      formatTokenBalance(c.profileController.profile.value?.token);
                   return Text.rich(
                     TextSpan(
                       text: token,

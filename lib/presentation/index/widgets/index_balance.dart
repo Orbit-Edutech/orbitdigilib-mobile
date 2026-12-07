@@ -13,6 +13,7 @@ import '../../../theme/app_color.dart';
 import '../../../theme/app_text_stlye.dart';
 import "../../profile/controller/profile_controller.dart";
 import "../controller/index_controller.dart";
+import '../../../utils/rent_price.dart';
 
 class IndexBalance extends StatelessWidget {
   const IndexBalance({super.key});
@@ -67,7 +68,7 @@ class IndexBalance extends StatelessWidget {
                   ),
                   Obx(() {
                     final isVisible = controller.isBalanceVisible.value;
-                    final balance = profileController.profile.value?.token?.split(".")[0] ?? "0";
+                    final balance = formatTokenBalance(profileController.profile.value?.token);
                     return Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [

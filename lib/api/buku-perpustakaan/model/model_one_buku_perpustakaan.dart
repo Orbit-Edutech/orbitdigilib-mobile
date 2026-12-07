@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '../../../utils/rent_price.dart';
 
 class BukuPerpustakaan {
   final String? id;
@@ -368,13 +369,17 @@ class Penerbit {
       };
 }
 
-class Promo {
+class Promo implements PromoTerms {
   final String? id;
   final DateTime? createdAt;
   final DateTime? updatedAt;
+  @override
   final DateTime? mulaiPromo;
+  @override
   final DateTime? batasPromo;
+  @override
   final String? tipe;
+  @override
   final int? jumlah;
 
   Promo({

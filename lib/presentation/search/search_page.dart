@@ -16,6 +16,7 @@ import '../../utils/compute_luminance.dart';
 import '../../utils/responsive_helper.dart';
 import 'controller/search_page_controller.dart';
 import 'widgets/search_loading_widget.dart';
+import '../../utils/rent_price.dart';
 
 class SearchPage extends StatelessWidget {
   const SearchPage({super.key});
@@ -101,8 +102,8 @@ class SearchPage extends StatelessWidget {
                         penulis: book?.penulis ?? "-",
                         idSampul: book?.assetSampulId,
                         copy: "${books[idx].jumlahSiapPinjam ?? '-'}",
-                        harga: ((book?.hargaSewa ?? 0) ~/ 100).toString(),
-                        isPromo: book?.promo != null,
+                        harga: formatTokens(rentPriceInTokens(book?.hargaSewa, book?.promo)),
+                        isPromo: isPromoActive(book?.promo),
                         onTap: () => Get.toNamed(AppRoutes.book, arguments: books[idx]),
                       ),
                       VGap.s,

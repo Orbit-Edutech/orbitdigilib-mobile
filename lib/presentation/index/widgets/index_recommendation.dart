@@ -13,6 +13,7 @@ import '../../../shared/widget/book_card.dart';
 import '../../../shared/widget/empty_list.dart';
 import '../../../theme/app_text_stlye.dart';
 import "../controller/index_controller.dart";
+import '../../../utils/rent_price.dart';
 
 class IndexRecommendation extends StatelessWidget {
   const IndexRecommendation({
@@ -61,8 +62,8 @@ class IndexRecommendation extends StatelessWidget {
                     penulis: payload.buku?.penulis ?? '-',
                     idSampul: payload.buku?.assetSampulId,
                     copy: "${payload.jumlahSiapPinjam ?? '-'}",
-                    harga: ((payload.buku?.hargaSewa ?? 0) ~/ 100).toString(),
-                    isPromo: payload.buku?.promo != null,
+                    harga: formatTokens(rentPriceInTokens(payload.buku?.hargaSewa, payload.buku?.promo)),
+                    isPromo: isPromoActive(payload.buku?.promo),
                     onTap: () => Get.toNamed(AppRoutes.book, arguments: payload),
                   ),
                   HGap.r

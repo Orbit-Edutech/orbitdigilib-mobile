@@ -13,6 +13,7 @@ import '../../../shared/widget/app_divider.dart';
 import '../../../theme/app_color.dart';
 import '../../../theme/app_text_stlye.dart';
 import '../controller/collection_controller.dart';
+import '../../../utils/rent_price.dart';
 
 class CollectionReadDialog extends StatelessWidget {
   const CollectionReadDialog({
@@ -143,7 +144,7 @@ class CollectionReadDialog extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  "Sisa Token Anda ${controller.profileController.profile.value?.token ?? 0}",
+                  "Sisa Token Anda ${formatTokenBalance(controller.profileController.profile.value?.token)}",
                   style: AppTextStyle.ts10Bold,
                 ),
               ),

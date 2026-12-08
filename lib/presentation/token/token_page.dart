@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get_instance/get_instance.dart';
@@ -12,7 +10,9 @@ import '../../shared/widget/app_textfield.dart';
 import '../../theme/app_color.dart';
 import '../../theme/app_text_stlye.dart';
 import '../../utils/responsive_helper.dart';
+import '../../routes/app_routes.dart';
 import 'controller/token_controller.dart';
+import '../../utils/rent_price.dart';
 
 class TokenPage extends StatelessWidget {
   const TokenPage({super.key});
@@ -40,12 +40,15 @@ class TokenPage extends StatelessWidget {
                 VGap.l,
                 VGap.l,
                 Obx(() {
-                  final token = controller.profileController.profile.value?.token;
+                  final token =
+                      controller.profileController.profile.value?.token;
                   return Text.rich(
                     TextSpan(text: "Token DIGILIB Anda ", children: [
                       TextSpan(
-                        text: token?.split(".")[0],
-                        style: TextStyle(color: theme.primaryColor, fontWeight: FontWeight.bold),
+                        text: formatTokenBalance(token),
+                        style: TextStyle(
+                            color: theme.primaryColor,
+                            fontWeight: FontWeight.bold),
                       )
                     ]),
                     style: AppTextStyle.ts16Reg,
@@ -98,15 +101,22 @@ class TokenPage extends StatelessWidget {
                       );
                     }),
                     VGap.s,
-                    if (!Platform.isIOS)
-                      GestureDetector(
-                        onTap: controller.showVoucherInfo,
-                        child: Text(
-                          "Bagaimana cara mendapatkan Voucher?",
-                          style: AppTextStyle.ts12Reg.copyWith(color: AppColor.black),
-                          textAlign: TextAlign.center,
-                        ),
+                    AppButton(
+                      state: ButtonState.enable,
+                      type: ButtonType.outlined,
+                      onPressed: () => Get.toNamed(AppRoutes.buyToken),
+                      child: const Text("Beli Token dengan Uang"),
+                    ),
+                    VGap.s,
+                    GestureDetector(
+                      onTap: controller.showVoucherInfo,
+                      child: Text(
+                        "Bagaimana cara mendapatkan Voucher?",
+                        style:
+                            AppTextStyle.ts12Reg.copyWith(color: AppColor.black),
+                        textAlign: TextAlign.center,
                       ),
+                    ),
                     VGap.l,
                     VGap.l,
                   ],

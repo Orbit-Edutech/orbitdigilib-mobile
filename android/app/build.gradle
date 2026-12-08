@@ -30,7 +30,7 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace "com.orbit360.digilib"
-    compileSdkVersion 35
+    compileSdkVersion 36
     ndkVersion "28.2.13676358"
 
     compileOptions {
@@ -52,9 +52,9 @@ android {
         // You can update the following values to match your application needs.
         // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-gradle-build-configuration.
         minSdkVersion 21
-        targetSdkVersion 35
-        versionCode 26
-        versionName "0.7.2"
+        targetSdkVersion 36
+        versionCode 27
+        versionName "0.8.0"
     }
 
     signingConfigs {

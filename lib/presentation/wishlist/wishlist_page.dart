@@ -18,6 +18,7 @@ import '../../theme/app_text_stlye.dart';
 import '../../utils/compute_luminance.dart';
 import '../../utils/responsive_helper.dart';
 import 'controller/wishlist_controller.dart';
+import '../../utils/rent_price.dart';
 
 class WishlistPage extends StatelessWidget {
   const WishlistPage({super.key});
@@ -152,8 +153,8 @@ class WishlistPage extends StatelessWidget {
                                 penulis: buku?.penulis ?? "-",
                                 idSampul: buku?.assetSampulId,
                                 copy: "${payload.jumlahSiapPinjam ?? '-'}",
-                                harga: ((buku?.hargaSewa ?? 0) ~/ 100).toString(),
-                                isPromo: buku?.promo != null,
+                                harga: formatTokens(rentPriceInTokens(buku?.hargaSewa, buku?.promo)),
+                                isPromo: isPromoActive(buku?.promo),
                                 onTap: () => Get.toNamed(AppRoutes.book, arguments: Payload.fromJson(payload.toJson())),
                                 onChangeWishlist: () async {
                                   bool result = false;
